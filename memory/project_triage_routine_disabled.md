@@ -12,3 +12,5 @@ The cloud routine "Daily monitoring-triage (developer-overheid-nl)" (`trig_01BWx
 **Why:** Anne wanted a daily run without a token stored in a cloud environment, and session crons (CronCreate) expire after 7 days.
 
 **How to apply:** If a triage run finds an unexpectedly large backlog, check `triage.log` and `launchctl print gui/$(id -u)/com.anneschuth.monitoring-triage` first (laptop asleep for days, auth expired). To force a rerun today, delete `~/.local/share/monitoring-triage/last-success`. A run in a cloud session ignores this file. See [[Recurring monitoring false positive sources]].
+
+Sinds 2026-11-14: de run stuurt een ntfy.sh-push zodra de output regels met `ACTIE NODIG: ` bevat, of als de run mislukt. Het topic staat buiten de repo in `~/.local/share/monitoring-triage/ntfy-topic`; schrijf het nergens publiek op. Bot-bump-PR's in de marketplace hebben geen checks, daarom pusht de run eerst een lege commit.

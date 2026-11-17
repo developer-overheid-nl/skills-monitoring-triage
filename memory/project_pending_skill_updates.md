@@ -142,3 +142,11 @@ curl -sL https://gitdocumentatie.logius.nl/publicatie/api/adr/<versie>/ | grep -
 De Europese Commissie heeft de centrale instantie van de INSPIRE Reference Validator per 2026-04-01 uitgezet. De skill verwees er zes maanden later nog naar als werkende dienst: de link gaf 200 (maar redirect naar een algemene EU-hulppagina) en de drie `curl`-voorbeelden tegen `/validator/v2/` gaven een redirect-loop. Bijgewerkt in PR skills-geo#355 (release v0.4.4): let-op-blok met de EC-aankondiging, API-voorbeelden naar een lokale instantie (`localhost:8080`), plus verwijzingen naar INSPIRE-Validator-Container en de ETF-documentatie.
 
 **Les die breder geldt:** een HTTP 200 zegt niets over of een dienst nog bestaat. Bij een URL die een *dienst* is (API, validator, portaal) in plaats van een document, controleer de `url_effective` na redirects en test minstens één endpoint dat de skill daadwerkelijk documenteert. De link-monitoring en lychee vangen dit type verval niet.
+
+### inet-mail / inet-toolbox: DMARC-voorbeelden volgen nog RFC 7489 — OPEN, gezien 2026-11-17
+
+RFC 9989 (mei 2026) vervangt RFC 7489 en RFC 9091. Internet.nl paste op 2026-11-16 de DMARC-parser erop aan (commit 53dfb9e: de separator na `v=DMARC1` is niet langer verplicht). Die commit zelf raakt de skill niet, het monitoring-issue (skills-internet#322) is gesloten.
+
+Wat wel openstaat: RFC 9989 schrapt de `pct`-tag (Appendix A.6) en introduceert `t` (testmodus), `np` en `psd`. De gefaseerde-uitrol-voorbeelden in `inet-mail/SKILL.md` (regels rond 160-188) en `inet-toolbox/SKILL.md` (rond 228) gebruiken `pct=10` en `pct=100`. Die records blijven werken bij ontvangers die RFC 7489 volgen, maar zijn niet meer de aanbevolen vorm.
+
+**Niet zelf doorgevoerd** omdat het een inhoudelijke keuze is: eerst nagaan wat de internet.nl-toolbox en het Forum Standaardisatie nu adviseren voor gefaseerde uitrol, en of de internet.nl-test `pct` afkeurt of negeert. Daarna de voorbeelden herschrijven (`t=y` in plaats van `pct`), RFC 9989 noemen en `np` kort toelichten.
