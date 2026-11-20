@@ -150,3 +150,11 @@ RFC 9989 (mei 2026) vervangt RFC 7489 en RFC 9091. Internet.nl paste op 2026-11-
 Wat wel openstaat: RFC 9989 schrapt de `pct`-tag (Appendix A.6) en introduceert `t` (testmodus), `np` en `psd`. De gefaseerde-uitrol-voorbeelden in `inet-mail/SKILL.md` (regels rond 160-188) en `inet-toolbox/SKILL.md` (rond 228) gebruiken `pct=10` en `pct=100`. Die records blijven werken bij ontvangers die RFC 7489 volgen, maar zijn niet meer de aanbevolen vorm.
 
 **Niet zelf doorgevoerd** omdat het een inhoudelijke keuze is: eerst nagaan wat de internet.nl-toolbox en het Forum Standaardisatie nu adviseren voor gefaseerde uitrol, en of de internet.nl-test `pct` afkeurt of negeert. Daarna de voorbeelden herschrijven (`t=y` in plaats van `pct`), RFC 9989 noemen en `np` kort toelichten.
+
+### ls-api: ADR-linter van Spectral naar Openlint — OPEN, wacht op main/DEF (gezien 2026-11-20)
+
+Upstream API-Design-Rules commit 21918ba (#371, 2026-11-19) vervangt Spectral door Openlint (npm `openlint`, docs.openlint.org) in de testsuite, de voorbeeldprojecten en `media/linter.yaml`: de kop noemt nu Openlint, `extends` is `["openlint:openapi", "off"]` in plaats van `spectral:oas`, en het aanbevolen commando is `npx @developer-overheid-nl/don-checker@latest validate --standard adr --input <oas>`. Volgens de upstream PR is Openlint feature-equivalent en bleef de regelset ongewijzigd.
+
+**Nog niet verwerkt** (monitoring-issues skills-standaarden#1002/#1003 gesloten): de commit staat alleen op `develop` (33 ahead van `main`). `media/linter.yaml` op `main` (29 regels) en de DON-ruleset op static.developer.overheid.nl (17 regels) zijn nog Spectral-rulesets. Let op: de `develop`-versie (32 regels) laadt door de `openlint:openapi`-extends niet meer in Spectral.
+
+**Wat te doen zodra dit op `main` staat of de DON-ruleset omgaat:** in `ls-api/SKILL.md` de description, de sectie *OAS valideren* en de "Spectral linter"-vermeldingen aanpassen, plus de rij in `ls/SKILL.md` en de impact-analyse-sectie in `reference.md` (controleer dan of api-linter-impactanalyse ook is omgezet). Combineer met het openstaande punt over de verouderde regelaantallen (skill zegt 11/22, werkelijk 17/29).
