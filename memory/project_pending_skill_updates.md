@@ -158,3 +158,11 @@ Upstream API-Design-Rules commit 21918ba (#371, 2026-11-19) vervangt Spectral do
 **Nog niet verwerkt** (monitoring-issues skills-standaarden#1002/#1003 gesloten): de commit staat alleen op `develop` (33 ahead van `main`). `media/linter.yaml` op `main` (29 regels) en de DON-ruleset op static.developer.overheid.nl (17 regels) zijn nog Spectral-rulesets. Let op: de `develop`-versie (32 regels) laadt door de `openlint:openapi`-extends niet meer in Spectral.
 
 **Wat te doen zodra dit op `main` staat of de DON-ruleset omgaat:** in `ls-api/SKILL.md` de description, de sectie *OAS valideren* en de "Spectral linter"-vermeldingen aanpassen, plus de rij in `ls/SKILL.md` en de impact-analyse-sectie in `reference.md` (controleer dan of api-linter-impactanalyse ook is omgezet). Combineer met het openstaande punt over de verouderde regelaantallen (skill zegt 11/22, werkelijk 17/29).
+
+### inet-web / inet-mail / inet-api: Internet.nl v1.12.0 (identified 2026-12-01, wacht op release)
+
+Op 2026-12-01 stond v1.12.0 alleen in de Changelog.md op main (commit 35695558); laatste tag en live site waren v1.11.9. Pas de skill aan zodra tag v1.12.0 er is, en lees dan eerst de definitieve changelog. De conceptchangelog noemt:
+- Nieuwe test voor post-quantum hybrid key exchange (ML-KEM, NCSC TLS-richtlijnen 2025), voor web en mail. Niet verplicht, telt niet mee in de score. De skills noemden PQC nog nergens.
+- Ongeldige DANE op web telt mee in de score en geeft een fail; ontbrekende DANE op web blijft informatief (#2027).
+- API v2.8.0: `pq_kex_support` (`supported`, `not_supported`, `na_no_tls_1_3`, `unknown`) en `pq_kex_supported_groups` in de TLS-details. Hoort bij de TLS-velddetails in inet-api/reference.md.
+- De DMARC-parser accepteert records zonder scheidingsteken na de versietag.
