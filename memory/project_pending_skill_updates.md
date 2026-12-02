@@ -159,7 +159,10 @@ Upstream API-Design-Rules commit 21918ba (#371, 2026-11-19) vervangt Spectral do
 
 **Wat te doen zodra dit op `main` staat of de DON-ruleset omgaat:** in `ls-api/SKILL.md` de description, de sectie *OAS valideren* en de "Spectral linter"-vermeldingen aanpassen, plus de rij in `ls/SKILL.md` en de impact-analyse-sectie in `reference.md` (controleer dan of api-linter-impactanalyse ook is omgezet). Combineer met het openstaande punt over de verouderde regelaantallen (skill zegt 11/22, werkelijk 17/29).
 
-### inet-web / inet-mail / inet-api: Internet.nl v1.12.0 (identified 2026-12-01, wacht op release)
+### ~~inet-web / inet-mail / inet-api: Internet.nl v1.12.0~~ (DONE 2026-12-02, skills-internet PR #343, release 0.2.11)
+
+Afgerond: tag v1.12.0 kwam 2026-12-01 uit, definitieve changelog gelijk aan het concept. inet-api/reference.md kreeg een sectie *TLS-velddetails sinds v1.12.0 (API v2.8.0)*, inet-web/reference.md een korte sectie over PQ-sleuteluitwisseling en DANE op web. inet-mail niet apart aangepast: de PQ-test is informatief en de mail-velden staan in de inet-api-tabel; de DMARC-parserwijziging raakt de skill niet. Oorspronkelijke notitie:
+
 
 Op 2026-12-01 stond v1.12.0 alleen in de Changelog.md op main (commit 35695558); laatste tag en live site waren v1.11.9. Pas de skill aan zodra tag v1.12.0 er is, en lees dan eerst de definitieve changelog. De conceptchangelog noemt:
 - Nieuwe test voor post-quantum hybrid key exchange (ML-KEM, NCSC TLS-richtlijnen 2025), voor web en mail. Niet verplicht, telt niet mee in de score. De skills noemden PQC nog nergens.
