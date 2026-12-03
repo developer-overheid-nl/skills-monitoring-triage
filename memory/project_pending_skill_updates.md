@@ -169,3 +169,9 @@ Op 2026-12-01 stond v1.12.0 alleen in de Changelog.md op main (commit 35695558);
 - Ongeldige DANE op web telt mee in de score en geeft een fail; ontbrekende DANE op web blijft informatief (#2027).
 - API v2.8.0: `pq_kex_support` (`supported`, `not_supported`, `na_no_tls_1_3`, `unknown`) en `pq_kex_supported_groups` in de TLS-details. Hoort bij de TLS-velddetails in inet-api/reference.md.
 - De DMARC-parser accepteert records zonder scheidingsteken na de versietag.
+
+### ls-dk: Grote Berichten 3.9 met POLL-principe — OPEN, wacht op DEF (gezien 2026-12-03)
+
+Logius publiceerde 2026-12-02 versie 3.9 van de Koppelvlakstandaard Grote Berichten als consultatieversie (`specStatus: cv`, publishDate 2026-12-10) in Openbare-Consultaties onder `poll/Digikoppeling-Koppelvlakstandaard-GB/`. Nieuw: POLL-principe (ontvanger vraagt metadata op bij een POLL-service van de verzender, ophalen daarna als PULL), eisen GB021 en GB022, MD010 uitgebreid naar poll. Als consultatieversie opgenomen in `ls-dk/reference.md` en `conflicts.md` (skills-standaarden PR #1017, release 0.9.5); de versietabel in SKILL.md staat bewust nog op v3.8.1.
+
+**Zodra 3.9 DEF is op `gitdocumentatie.logius.nl/publicatie/dk/gb/`:** versietabel in SKILL.md en conflicts.md naar v3.9, het "in consultatie"-voorbehoud uit reference.md halen, en een curl-voorbeeld voor de POLL-variant naast PULL/PUSH in SKILL.md overwegen.
