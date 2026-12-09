@@ -181,3 +181,9 @@ Logius publiceerde 2026-12-02 versie 3.9 van de Koppelvlakstandaard Grote Berich
 Bij triage van skills-standaarden#1019/#1020 bleek de vastgestelde Geospatial-module al sinds juni 2026 v1.0.4 (DEF, layout-patch via upstream PR #21, tag `v1.0.4` met `v`-voorvoegsel) terwijl de skill v1.0.3 noemde. Bijgewerkt in skills-standaarden PR #1030. **Les:** `check_def_versions.py` controleert alleen of de *genoemde* versie DEF is, niet of er een *nieuwere* DEF-versie bestaat; de canonical op `gitdocumentatie.logius.nl/publicatie/<domein>/<slug>/` geeft de laatste. Overweeg de check uit te breiden met een vergelijking tegen die canonical.
 
 Open: upstream commit 79fdb05 (#27, 2026-12-03) voegt op `develop` JSON-FG (OGC 21-045r1, nu Approved v1.0, mediatype `application/fg+json`) toe als uitwisselformaat naast GeoJSON, met een nieuwe sectie *Encoding* en bijgewerkte referenties naar OGC API Features 1.0.1. Werkversie, niet in v1.0.4. **Zodra een DEF-versie JSON-FG bevat:** sectie Geospatial Module in ls-api/SKILL.md uitbreiden (encoding-links `f=json`/`f=jsonfg`, mediatype), versietabel en conflicts.md bijwerken.
+
+### ls-api: API-mod-geospatial v1.1.0 naar DEF (identified 2026-12-09)
+
+Logius published mod-geo v1.1.0 on 2026-12-08 with `specStatus: VV` (adds JSON-FG `application/fg+json` as encoding next to GeoJSON; `/geo/*` rule IDs unchanged). PR developer-overheid-nl/skills-standaarden#1042 records it as voorstelversie; v1.0.4 stays the DEF version in SKILL.md and conflicts.md.
+
+When monitoring flags `api/mod-geo/1.1.0` again or a `Beheer: verander specStatus naar 'DEF'` commit appears in API-mod-geospatial, check `curl -sL https://gitdocumentatie.logius.nl/publicatie/api/mod-geo/1.1.0/ | grep -oE '"specStatus": *"[A-Z]+"'`. On DEF: move the version table, the section heading and conflicts.md to v1.1.0, and consider a JSON-FG cross-reference to geo-api (which already lists the ogc-checker `json-fg` standard).
