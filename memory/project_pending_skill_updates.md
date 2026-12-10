@@ -187,3 +187,7 @@ Open: upstream commit 79fdb05 (#27, 2026-12-03) voegt op `develop` JSON-FG (OGC 
 Logius published mod-geo v1.1.0 on 2026-12-08 with `specStatus: VV` (adds JSON-FG `application/fg+json` as encoding next to GeoJSON; `/geo/*` rule IDs unchanged). PR developer-overheid-nl/skills-standaarden#1042 records it as voorstelversie; v1.0.4 stays the DEF version in SKILL.md and conflicts.md.
 
 When monitoring flags `api/mod-geo/1.1.0` again or a `Beheer: verander specStatus naar 'DEF'` commit appears in API-mod-geospatial, check `curl -sL https://gitdocumentatie.logius.nl/publicatie/api/mod-geo/1.1.0/ | grep -oE '"specStatus": *"[A-Z]+"'`. On DEF: move the version table, the section heading and conflicts.md to v1.1.0, and consider a JSON-FG cross-reference to geo-api (which already lists the ogc-checker `json-fg` standard).
+
+### inet-web: NCSC TLS-richtlijnen 2026-12 (identified 2026-12-10)
+
+NCSC publiceerde op 2026-12-09 de TLS-richtlijnen 2026-12 (vervangt 2025-05). Kern: alleen TLS 1.2 is nu "uit te faseren", TLS 1.2 cipher suites hoogstens "voldoende", ECDHE-CBC uit te faseren, secp224r1 onvoldoende, ML-KEM-groepen eigen sectie, applicatieprofielen (hoofdstuk 5). inet-web bijgewerkt in skills-internet#349 (wacht op inhoudelijke review). Follow-up: zodra Internet.nl een release uitbrengt die 2026-12 implementeert, de testbeschrijvingen in inet-web/inet-mail/inet-api bijwerken (nu nog 2025-05-gedrag). inet-mail en inet-toolbox verwijzen ook naar de NCSC-pagina, maar zonder versielabel.
