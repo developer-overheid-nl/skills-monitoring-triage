@@ -106,11 +106,9 @@ Commit 5bcb823 (upstream #354) voegt op `develop` een nieuwe ontwerpregel toe: e
 
 **Wat te doen zodra er een DEF-publicatie met deze regel is:** voeg onder *Technische Regels* een subsectie *Responsestructuur* toe (top-level object verplicht, `items`-array bij collecties, korte rationale, JSON-voorbeeld uit de spec), werk de versietabel bij, en vul de lijst *Belangrijke regels* aan met `nlgov:always-return-objects`.
 
-### ls-api: Spectral-regellijst loopt achter — OPEN, gezien 2026-09-26
+### ls-api: Spectral-regellijst — VERVALLEN, vastgesteld 2026-12-23
 
-`ls-api/SKILL.md` regel 275 zegt "22 regels totaal, 11 extra t.o.v. DON", maar `media/linter.yaml` op upstream `main` bevat **29** regels (geteld met een yaml-parser; een grep op indentatie telt te laag, let daarop). De opgesomde regels kloppen wel, de lijst is alleen niet compleet en het aantal niet meer actueel.
-
-Niet meegenomen in de ronde van 09-26 omdat dit een eigen vergelijking verdient: welke van de 29 staan er al, welke ontbreken, en welke daarvan zijn DON-regels versus alleen-GitHub. Aanpak: `uv run --with pyyaml python -c "import yaml; print(sorted(yaml.safe_load(open('linter.yaml'))['rules']))"` op de upstream `main`-versie, dat afzetten tegen de twee lijstjes in de skill, en het totaal plus de "extra t.o.v. DON"-telling herberekenen.
+De regellijsten en aantallen staan sinds skills-standaarden#1032 niet meer in de skill; die verwijst naar de ADR Checker (`don-checker`). Niets meer bij te werken. Bij de Openlint-omzetting (zie verderop) geldt hetzelfde: alleen de impact-analyse-sectie in `reference.md` en de repo-tabel noemen Spectral nog.
 
 ### skills-geo: geonovum_site uit de content-monitoring — DONE 2026-09-28
 
@@ -143,13 +141,11 @@ De Europese Commissie heeft de centrale instantie van de INSPIRE Reference Valid
 
 **Les die breder geldt:** een HTTP 200 zegt niets over of een dienst nog bestaat. Bij een URL die een *dienst* is (API, validator, portaal) in plaats van een document, controleer de `url_effective` na redirects en test minstens één endpoint dat de skill daadwerkelijk documenteert. De link-monitoring en lychee vangen dit type verval niet.
 
-### inet-mail / inet-toolbox: DMARC-voorbeelden volgen nog RFC 7489 — OPEN, gezien 2026-11-17
+### inet-mail / inet-toolbox: DMARC naar RFC 9989 — DONE 2026-12-23 (skills-internet#362, release 0.2.13)
 
-RFC 9989 (mei 2026) vervangt RFC 7489 en RFC 9091. Internet.nl paste op 2026-11-16 de DMARC-parser erop aan (commit 53dfb9e: de separator na `v=DMARC1` is niet langer verplicht). Die commit zelf raakt de skill niet, het monitoring-issue (skills-internet#322) is gesloten.
+Voor deze skills is **internet.nl leidend** (bevestigd door de beheerder); het Forum bepaalt alleen de verplichting en noemt nog RFC 7489. Internet.nl v1.12.2 beoordeelt `t=y` (één niveau milder), kijkt niet naar de waarde van `pct`, en gebruikt `sp` alleen voor een subdomein zonder eigen record. Uitrol in de skill: none, quarantine, reject, zonder `pct`. SPF-voorbeelden voor verzendende domeinen: `~all`.
 
-Wat wel openstaat: RFC 9989 schrapt de `pct`-tag (Appendix A.6) en introduceert `t` (testmodus), `np` en `psd`. De gefaseerde-uitrol-voorbeelden in `inet-mail/SKILL.md` (regels rond 160-188) en `inet-toolbox/SKILL.md` (rond 228) gebruiken `pct=10` en `pct=100`. Die records blijven werken bij ontvangers die RFC 7489 volgen, maar zijn niet meer de aanbevolen vorm.
-
-**Niet zelf doorgevoerd** omdat het een inhoudelijke keuze is: eerst nagaan wat de internet.nl-toolbox en het Forum Standaardisatie nu adviseren voor gefaseerde uitrol, en of de internet.nl-test `pct` afkeurt of negeert. Daarna de voorbeelden herschrijven (`t=y` in plaats van `pct`), RFC 9989 noemen en `np` kort toelichten.
+**Opnieuw bekijken als:** het Forum de versie op de lijst bijwerkt naar RFC 9989 (statuszin in inet-mail/SKILL.md), of internet.nl de DMARC-test wijzigt.
 
 ### ls-api: ADR-linter van Spectral naar Openlint — OPEN, wacht op main/DEF (gezien 2026-11-20)
 
@@ -178,7 +174,7 @@ Logius publiceerde 2026-12-02 versie 3.9 van de Koppelvlakstandaard Grote Berich
 
 ### ls-api: Geospatial-module v1.0.4 + JSON-FG op develop — v1.0.4 DONE 2026-12-05, JSON-FG OPEN
 
-Bij triage van skills-standaarden#1019/#1020 bleek de vastgestelde Geospatial-module al sinds juni 2026 v1.0.4 (DEF, layout-patch via upstream PR #21, tag `v1.0.4` met `v`-voorvoegsel) terwijl de skill v1.0.3 noemde. Bijgewerkt in skills-standaarden PR #1030. **Les:** `check_def_versions.py` controleert alleen of de *genoemde* versie DEF is, niet of er een *nieuwere* DEF-versie bestaat; de canonical op `gitdocumentatie.logius.nl/publicatie/<domein>/<slug>/` geeft de laatste. Overweeg de check uit te breiden met een vergelijking tegen die canonical.
+Bij triage van skills-standaarden#1019/#1020 bleek de vastgestelde Geospatial-module al sinds juni 2026 v1.0.4 (DEF, layout-patch via upstream PR #21, tag `v1.0.4` met `v`-voorvoegsel) terwijl de skill v1.0.3 noemde. Bijgewerkt in skills-standaarden PR #1030. **Les:** `check_def_versions.py` controleert alleen of de *genoemde* versie DEF is, niet of er een *nieuwere* DEF-versie bestaat; de canonical op `gitdocumentatie.logius.nl/publicatie/<domein>/<slug>/` geeft de laatste. De check vergelijkt sinds 2026-12-23 ook tegen die canonical (melding `nieuwer`). **Let op:** een kale `[vX.Y.Z](...)` als linktekst telt als DEF-claim; schrijf bij een VV-versie `[versie X.Y.Z](...)`.
 
 Open: upstream commit 79fdb05 (#27, 2026-12-03) voegt op `develop` JSON-FG (OGC 21-045r1, nu Approved v1.0, mediatype `application/fg+json`) toe als uitwisselformaat naast GeoJSON, met een nieuwe sectie *Encoding* en bijgewerkte referenties naar OGC API Features 1.0.1. Werkversie, niet in v1.0.4. **Zodra een DEF-versie JSON-FG bevat:** sectie Geospatial Module in ls-api/SKILL.md uitbreiden (encoding-links `f=json`/`f=jsonfg`, mediatype), versietabel en conflicts.md bijwerken.
 
